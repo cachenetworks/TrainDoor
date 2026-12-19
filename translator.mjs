@@ -1,5 +1,5 @@
 export const spoken = code => [...code].map(c => c === "T" ? "Train" : "Door").join(" ");
-export const normalize = text => text.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").trim();
+export const normalize = text => text.toLowerCase().replace(/[’‘]/g,"'").trim().normalize("NFC");
 export function createTranslator(dictionary) {
   const forward = new Map(), reverse = new Map();
   for (const category of Object.values(dictionary.categories)) {
