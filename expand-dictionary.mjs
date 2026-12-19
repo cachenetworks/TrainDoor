@@ -1,7 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {Readable} from 'node:stream';
 import {createInterface} from 'node:readline';
-import {createTranslator} from './translator.mjs';
+import {createTranslator,normalize} from './translator.mjs';
 const d=JSON.parse(await readFile('dictionary.json','utf8'));
 const sources=[
 'https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt',
@@ -20,7 +20,7 @@ for(let i=0;i<sources.length;i++){
 const url='https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl';
 const response=await fetch(url);if(!response.ok)throw Error('Wiktionary download failed: '+response.status);
 const extra=new Set();
-const add=value=>{if(typeof value!=='string')return;const word=value.normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").trim();if(/^\p{L}[\p{L}\p{M}]*(?:[-' ]\p{L}[\p{L}\p{M}]*)*$/u.test(word)&&!known.has(word))extra.add(word);};
+const add=value=>{if(typeof value!=='string')return;const word=normalize(value);if(/^\p{L}[\p{L}\p{M}]*(?:[-' ]\p{L}[\p{L}\p{M}]*)*$/u.test(word)&&!known.has(word))extra.add(word);};
 for await(const line of createInterface({input:Readable.fromWeb(response.body),crlfDelay:Infinity})){
  if(!line.trim())continue;const entry=JSON.parse(line);if(entry.lang_code!=='en')continue;
  add(entry.word);for(const form of entry.forms||[]){if(!(form.tags||[]).some(t=>['table-tags','inflection-template','romanization'].includes(t)))add(form.form);}
