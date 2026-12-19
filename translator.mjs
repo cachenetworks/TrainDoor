@@ -1,5 +1,5 @@
 export const spoken = code => [...code].map(c => c === "T" ? "Train" : "Door").join(" ");
-export const normalize = text => text.toLowerCase().replace(/[’‘]/g,"'").trim();
+export const normalize = text => text.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").trim();
 export function createTranslator(dictionary) {
   const forward = new Map(), reverse = new Map();
   for (const category of Object.values(dictionary.categories)) {
@@ -10,7 +10,7 @@ export function createTranslator(dictionary) {
   }
   const maxWords = [...forward.keys()].reduce((m,k)=>Math.max(m,k.split(" ").length),1);
   function encode(text, short = false) {
-    const chunks = normalize(text).match(/[a-z0-9]+(?:'[a-z0-9]+)*|[.!?]+|[^\sa-z0-9.!?,;:]+/gi) || [];
+    const chunks = normalize(text).match(/[\p{L}\p{M}0-9]+(?:[-'][\p{L}\p{M}0-9]+)*|[.!?]+|[^\s\p{L}\p{M}0-9.!?,;:]+/gu) || [];
     const output = [], unknown = [];
     for (let i=0; i<chunks.length;) {
       if (/^[.!?]+$/.test(chunks[i])) { output.push("//"); i++; continue; }
