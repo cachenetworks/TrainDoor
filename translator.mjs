@@ -8,7 +8,7 @@ export function createTranslator(dictionary) {
       forward.set(english, code); reverse.set(code, english);
     }
   }
-  const maxWords = Math.max(...[...forward.keys()].map(k=>k.split(" ").length));
+  const maxWords = [...forward.keys()].reduce((m,k)=>Math.max(m,k.split(" ").length),1);
   function encode(text, short = false) {
     const chunks = normalize(text).match(/[a-z0-9]+(?:'[a-z0-9]+)*|[.!?]+|[^\sa-z0-9.!?,;:]+/gi) || [];
     const output = [], unknown = [];
