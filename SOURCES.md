@@ -81,3 +81,7 @@ All wordlists were generated using [SCOWL](https://github.com/en-wl/wordlist)/[G
 
   There are no other restrictions: I would like to see the list
   distributed as widely as possible.
+
+## v0.4 Extended Lexicon
+
+English headwords and recorded inflections from [English Wiktionary](https://en.wiktionary.org/) contributors, extracted by [Wiktextract / Kaikki](https://kaikki.org/dictionary/English/). Wiktionary-derived data is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the imported vocabulary and adapted mapping dataset are distributed under that license where applicable. Changes: normalized spelling, filtered English entries, deduplicated and assigned original TrainDoor codes. Individual source entries and contributor histories are accessible by looking up the English spelling on Wiktionary. No definitions are copied. Source coverage includes proper names, inflections and multiword terms, not solely dictionary headwords.
