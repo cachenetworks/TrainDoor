@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -29,10 +29,19 @@ jobs:
           node expand-dictionary.mjs
           node --test
           mkdir -p _site
-          cp index.html dictionary.json translator.mjs .nojekyll SOURCES.md _site/
+          cp index.html dictionary.json translator.mjs .nojekyll SOURCES.md DEVELOPERS.md _site/
+          python3 export-dictionary.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - name: Deploy static website
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Publish immutable developer snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="lexicon-${GITHUB_SHA}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Traindoorian lexicon ${GITHUB_SHA:0:12}" --notes "Validated dictionary snapshot. See SOURCES.md and manifest.json for licensing and checksums." _site/*.gz _site/manifest.json _site/SOURCES.md _site/DEVELOPERS.md _site/translator.mjs
+          fi
