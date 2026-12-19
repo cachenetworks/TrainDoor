@@ -7,6 +7,12 @@
 - [x] Bidirectional glossary translator (web and CLI)
 - [x] Dictionary validation and round-trip tests
 
+## v0.2 — Expanded lexicon
+- [x] 25,000 unique entries and unchanged v0.1 codes
+- [x] Common phrases, Australian English and thousands of inflected forms
+- [x] Public-domain source acknowledgements
+- [x] Expanded validation and dictionary category filter
+
 ## Next
 - [ ] Community-reviewed vocabulary and usage examples
 - [ ] Better English inflection and numeric input support

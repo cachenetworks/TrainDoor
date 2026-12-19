@@ -49,10 +49,10 @@ Say each token at a steady pace. Pause noticeably between vocabulary entries. In
 - **I want food:** Train Train Train / Door Train Door Train Train Door Door / Train Door Door Train
 - **Hello! How are you?** Train // Train Door?
 
-## Version 0.1
+## Version 0.2
 
-- 1,787 unique English vocabulary entries, including everyday expressions, numbers, feelings, technology and slang.
-- One unique T/D sequence (1–10 tokens) per entry.
+- 25,000 unique English vocabulary entries, including everyday expressions, numbers, feelings, technology and slang.
+- One unique T/D sequence (1–14 tokens) per entry.
 - Word and phrase lookup in both directions.
 - Written and spoken conventions.
 - Local web translator with optional speech synthesis.
@@ -78,6 +78,10 @@ node --test
 ```
 
 Translations are dictionary-based glosses, not automatic grammatical or contextual translation. They preserve the source word order unless a known phrase is matched. Unknown words are explicitly marked and cannot be spoken as TrainDoor. A regenerated message may not reproduce the source punctuation, capitalization, or exact formatting.
+
+## Dictionary expansion
+
+Version 0.2 preserves every one of the 1,787 original assignments and adds 23,213 new entries, including inflections, everyday phrases, Australian English and extended vocabulary. New codes use increasingly long T/D sequences, with a maximum of 14 tokens. The expanded English headwords draw on Alan Beale's public-domain 12dicts lists; see [source acknowledgements](SOURCES.md). Codes are original to TrainDoor. Entries are dictionary glosses rather than verified semantic definitions.
 
 ## Explore
 

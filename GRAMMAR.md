@@ -1,4 +1,4 @@
-# TrainDoor language specification — v0.1
+# TrainDoor language specification — v0.2
 
 ## Sounds and boundaries
 
@@ -30,4 +30,4 @@ The dictionary contains zero through nineteen, multiples of ten through ninety, 
 
 ## Meaning and ambiguity
 
-Different English spellings have separate entries, but multiple senses of the same spelling share one entry. Context distinguishes those senses. The lexicon is a starter system rather than a complete natural language. Unknown concepts can be described with existing entries or proposed for expansion. Do not silently invent new dictionary assignments.
+Different English spellings have separate entries, but multiple senses of the same spelling share one entry. Context distinguishes those senses. The v0.2 lexicon includes 25,000 English spellings and phrases, with codes up to 14 spoken tokens. Inflected English forms can have their own entries; they are separate lexical glosses rather than a productive TrainDoor inflection system. The lexicon is a constructed system rather than a complete natural language. Unknown concepts can be described with existing entries or proposed for expansion. Do not silently invent new dictionary assignments.
