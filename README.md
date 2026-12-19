@@ -49,10 +49,10 @@ Say each token at a steady pace. Pause noticeably between vocabulary entries. In
 - **I want food:** Train Train Train / Door Train Door Train Train Door Door / Train Door Door Train
 - **Hello! How are you?** Train // Train Door?
 
-## Version 0.2
+## Version 0.3 (expanded build)
 
-- 25,000 unique English vocabulary entries, including everyday expressions, numbers, feelings, technology and slang.
-- One unique T/D sequence (1–14 tokens) per entry.
+- 25,000 permanent base entries plus the combined DWYL and SCOWL/Aspell vocabulary generated at build time.
+- One unique T/D sequence per entry.
 - Word and phrase lookup in both directions.
 - Written and spoken conventions.
 - Local web translator with optional speech synthesis.
@@ -64,6 +64,7 @@ Clone the repository, then serve it locally:
 ```sh
 git clone https://github.com/cachenetworks/TrainDoor.git
 cd TrainDoor
+node expand-dictionary.mjs
 python3 -m http.server 8000
 ```
 
@@ -92,3 +93,7 @@ Version 0.2 preserves every one of the 1,787 original assignments and adds 23,21
 
 TrainDoor is a human language experiment, not encryption. Its long sequences are intentionally absurd, and pauses are necessary to distinguish them.
 
+
+## Full vocabulary build
+
+Run `node expand-dictionary.mjs` to generate the expanded dictionary locally. GitHub Pages runs this generator and validates translations before deploying. Imported entries are normalized ASCII English spellings and apostrophe forms; source lists include rare words and unreviewed variants. No claim of exhaustive English coverage is made. The exact count is printed by the generator.
