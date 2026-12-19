@@ -9,7 +9,7 @@
 <div class="cols"><div><label for="source">Your message</label><textarea id="source" placeholder="Enter English words or TrainDoor codes">I love you</textarea></div><div><label for="result">Translation</label><div class="result" id="result" role="status" aria-live="polite">Loading dictionary…</div></div></div>
 <div class="actions"><label><input type="checkbox" id="short"> T/D shorthand</label><button class="primary" id="speak">Speak</button><button id="stop">Stop</button><button id="copy">Copy</button></div><small id="status" aria-live="polite">Separate TrainDoor entries using /, and sentences using //.</small></section>
 <section><h2>Dictionary <small id="count"></small></h2><label for="search">Find a word or code</label><input id="search" type="search" placeholder="Example: hello, TTD"><label for="category">Category</label><select id="category"><option value="">All categories</option></select><table><thead><tr><th>English</th><th>TrainDoor</th><th>Code</th></tr></thead><tbody id="dictionary"></tbody></table><p id="matches" aria-live="polite"></p><button id="more">Show more</button></section>
-<footer>TrainDoor v0.3 · Speak only Train and Door. Use distinct pauses between entries. Translation is dictionary-based; grammar and inflection are still evolving.</footer></main>
+<footer>TrainDoor v0.4 · Speak only Train and Door. Use distinct pauses between entries. Translation is dictionary-based; grammar and inflection are still evolving.</footer></main>
 <script type="module">
 import{createTranslator,spoken}from "./translator.mjs";
 const $=id=>document.getElementById(id);
